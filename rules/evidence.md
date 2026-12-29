@@ -1,6 +1,6 @@
 # Evidence and delivery rules
 
-Status: draft 0.1. Adopt independently by referencing `rules/evidence.md` in the project instructions.
+Status: draft 0.15. Adopt independently by referencing `rules/evidence.md` in the project instructions.
 
 ## EAG-EVIDENCE-001: Report observed states
 
