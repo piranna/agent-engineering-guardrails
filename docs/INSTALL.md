@@ -21,6 +21,8 @@ gh skill install piranna/agent-engineering-guardrails engineering-agent-guardrai
 npx skills add piranna/agent-engineering-guardrails --skill engineering-agent-guardrails -a claude-code -y
 ```
 
+With `npx skills -g`, the files live in `~/.agents/skills/` and `~/.claude/skills/engineering-agent-guardrails` is a symlink to them.
+
 Restart Claude Code (or start a new session) and check with `/skills` that `engineering-agent-guardrails` is listed. You can force it by asking: "use the engineering-agent-guardrails skill".
 
 ### Always-on instructions
