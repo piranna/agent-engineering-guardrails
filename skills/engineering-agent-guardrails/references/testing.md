@@ -1,10 +1,6 @@
 # Testing rules
 
-Status: draft 0.15. Adopt independently by referencing `rules/testing.md` in the project instructions.
-
-## EAG-TEST-000: Read applicable agent instructions first
-
-Before implementing a change, an agent MUST read the applicable `AGENTS.md` files and the local rule files they explicitly adopt, when those files are available. It MUST identify the repository's relevant validation workflow before choosing tests. If an expected instruction file is unavailable, it MUST say so rather than assume its contents.
+Status: draft 0.16. Adopt independently by referencing `rules/testing.md` in the project instructions.
 
 ## EAG-TEST-001: Explain existing test failures
 
@@ -28,9 +24,9 @@ After that validation, a behavior-affecting change invalidates the result for th
 
 After a failed or incomplete full validation, an agent MUST NOT rerun it immediately after each fix. It MUST return to focused validation, review all known failures and affected call sites, and complete the related implementation and code review before another full run. It SHOULD rerun full validation when the implementation is believed final. A behavior-affecting edit after a full run invalidates that result for the edited code, but does not by itself justify an immediate full rerun. A full run MAY be used earlier when explicitly needed to diagnose an issue that focused checks cannot resolve.
 
-## EAG-TEST-006: Do not iterate using the complete pytest suite
+## EAG-TEST-006: Do not iterate using the complete test suite
 
-In projects that use pytest, an agent MUST run only tests related to the changed behavior during iteration. It MUST NOT use the complete pytest suite as a discovery, debugging, or iterative development loop. After a full-suite run exposes an issue, it MUST return to focused tests until the known issues, implementation work, and code review are complete. It SHOULD then run the complete suite through the applicable pre-push or final canonical validation, if that workflow requires it. An explicit user request or a diagnostic need that focused checks cannot resolve MAY justify an earlier full-suite run. The agent MUST NOT skip any separately required gate.
+When the project's test runner can select tests (for example by file, test ID or name filter, as pytest, Jest, Go, Cargo and most runners can), an agent MUST run only tests related to the changed behavior during iteration. It MUST NOT use the complete suite as a discovery, debugging, or iterative development loop. After a full-suite run exposes an issue, it MUST return to focused tests until the known issues, implementation work, and code review are complete. It SHOULD then run the complete suite through the applicable pre-push or final canonical validation, if that workflow requires it. An explicit user request or a diagnostic need that focused checks cannot resolve MAY justify an earlier full-suite run. The agent MUST NOT skip any separately required gate.
 
 ## EAG-TEST-007: Match validation to nonbehavioral changes
 

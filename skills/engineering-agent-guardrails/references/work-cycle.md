@@ -1,6 +1,10 @@
 # Agent work-cycle efficiency
 
-Status: draft 0.15. Adopt independently by referencing `rules/work-cycle.md` in the project instructions.
+Status: draft 0.16. Adopt independently by referencing `rules/work-cycle.md` in the project instructions.
+
+## EAG-CYCLE-000: Read applicable agent instructions first
+
+Before implementing a change, an agent MUST read the applicable `AGENTS.md` files and the local rule files they explicitly adopt, when those files are available. It MUST identify the repository's relevant validation workflow before choosing tests. If an expected instruction file is unavailable, it MUST say so rather than assume its contents.
 
 ## EAG-CYCLE-001: Batch sufficiently specified related changes
 
@@ -31,10 +35,6 @@ Example: `13:28 (Europe/Madrid) | ETA remaining: 45–75 min (medium confidence)
 At the end of a substantial delegated task for which an ETA was given, the agent SHOULD report the observed start and completion times, total elapsed duration, initial ETA, and last revised ETA, where recorded and reliably available. If only elapsed duration was recorded, it SHOULD report that without fabricating clock times. It MUST identify missing measurements rather than reconstruct them from memory or inferred message timestamps. These observations SHOULD inform estimates for comparable future tasks.
 
 Example: `Started: 13:20; Completed: 14:37; Elapsed: 1 h 17 min; Initial ETA: 70–140 min; Last ETA: 10–20 min`.
-
-## EAG-CYCLE-006: Disable Git pagers in agent commands
-
-Git commands emitted in instructions, diagnostics, automation, or agent workflows MUST NOT depend on the user’s pager configuration. For commands whose output could otherwise invoke a pager, the agent MUST explicitly disable it, for example with `git --no-pager log ...` or equivalent non-interactive pager disablement. This applies to commands the agent runs and commands it gives others to run.
 
 ## EAG-CYCLE-007: Offer optional productive-wait guidance with ETAs
 

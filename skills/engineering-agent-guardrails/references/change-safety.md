@@ -1,6 +1,6 @@
 # Change safety rules
 
-Status: draft 0.15. Adopt independently by referencing `rules/change-safety.md` in the project instructions.
+Status: draft 0.16. Adopt independently by referencing `rules/change-safety.md` in the project instructions.
 
 ## EAG-CHANGE-001: Keep scope explicit
 
@@ -53,3 +53,7 @@ The agent MUST report the exact requirement or decision IDs, the conflicting con
 After the policy decision, the agent MUST reconcile applicable affected artifacts, including the decision register, traceability matrix, implementation contracts, and directly affected tests, subject to any separate approval boundary for changing tests. It MUST resume the original task only after the contradiction is resolved and MUST NOT expand scope beyond the required correction. A gate MUST NOT demand fresh evidence that another applicable rule explicitly permits reusing or carrying forward unless the authoritative specification establishes an additional independent requirement.
 
 The agent MUST NOT silently choose one rule, weaken a safety gate, invent an exception, or implement both contradictory outcomes. This stop rule applies to new and existing requirements, state transitions, validation gates, review approvals, recovery workflows, and interactions among subsystems. The check MUST stay scoped to the current task; it does not authorize an unrelated specification-wide audit. This rule takes precedence over EAG-CHANGE-003's permission to continue independent work on the affected implementation.
+
+## EAG-CHANGE-010: Keep emitted commands non-interactive
+
+Git commands emitted in instructions, diagnostics, automation, or agent workflows MUST NOT depend on the user’s pager configuration. For commands whose output could otherwise invoke a pager, the agent MUST explicitly disable it, for example with `git --no-pager log ...` or equivalent non-interactive pager disablement. This applies to commands the agent runs and commands it gives others to run.

@@ -1,6 +1,6 @@
 # Debugging rules
 
-Status: draft 0.15. Adopt independently by referencing `rules/debugging.md` in the project instructions.
+Status: draft 0.16. Adopt independently by referencing `rules/debugging.md` in the project instructions.
 
 ## EAG-DEBUG-001: Establish evidence
 

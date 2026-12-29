@@ -17,8 +17,8 @@ if ! diff "$tmp/rules" "$tmp/dist" > "$tmp/d"; then
 fi
 dups=$(uniq -d "$tmp/rules"); [ -z "$dups" ] || { echo "duplicate rule IDs: $dups" >&2; fail=1; }
 
-{ grep -hoE 'draft [0-9]+(\.[0-9]+)*' README.md SPEC.md dist/AGENTS.baseline.md rules/*.md
-  grep -ho 'version: "[0-9.]*"' skills/*/SKILL.md | sed 's/version: "\(.*\)"/draft \1/'; } | sort -u > "$tmp/v"
+{ grep -hoiE 'draft [0-9]+(\.[0-9]+)*' README.md SPEC.md dist/AGENTS.baseline.md rules/*.md
+  grep -ho 'version: "[0-9.]*"' skills/*/SKILL.md | sed 's/version: "\(.*\)"/draft \1/'; } | tr A-Z a-z | sort -u > "$tmp/v"
 if [ "$(wc -l < "$tmp/v")" -ne 1 ]; then echo "inconsistent versions:" >&2; cat "$tmp/v" >&2; fail=1; fi
 
 [ $fail -eq 0 ] && echo "ok"

@@ -1,4 +1,4 @@
-# Engineering Agent Guardrails, draft 0.15
+# Engineering Agent Guardrails, draft 0.16
 
 ## Scope
 
@@ -19,3 +19,14 @@ If instructions conflict, follow the applicable higher-priority user and platfor
 ## Verification and releases
 
 Never claim a gate passed unless its result was observed for the relevant change. A version tag should freeze the normative rule texts and the matching distribution snapshot. Changes to behavior require a new version; editorial clarifications should say whether they change behavior.
+
+## Identifier changes
+
+Rule identifiers are never reused for different rules. When a rule moves to another module it receives a new identifier and the old one is retired. A retired identifier MAY still appear in older project instructions; read it as its replacement.
+
+| Retired | Replacement | Since | Change |
+| --- | --- | --- | --- |
+| EAG-TEST-000 | EAG-CYCLE-000 | 0.16 | Moved to work-cycle; text unchanged |
+| EAG-CYCLE-006 | EAG-CHANGE-010 | 0.16 | Moved to change-safety; text unchanged |
+
+EAG-TEST-006 keeps its identifier. In 0.16 it was generalized from pytest to any test runner that can select tests (behavioral change for non-pytest projects).

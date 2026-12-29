@@ -3,7 +3,7 @@ name: engineering-agent-guardrails
 description: Engineering guardrails for coding agents. Use when implementing, fixing, testing, reviewing or delivering code changes in a repository, especially before editing or deleting tests, changing coverage thresholds or quality gates, debugging a failing check, running a full test suite, expanding the scope of a change, or reporting that work is done, tested, pushed or ready.
 license: CC0-1.0
 metadata:
-  version: "0.15"
+  version: "0.16"
   source: https://github.com/piranna/agent-engineering-guardrails
 ---
 
@@ -13,7 +13,7 @@ A versioned set of normative rules (rule IDs `EAG-*`) for how a coding agent cha
 
 ## How to apply
 
-1. Before implementing anything, read the project's own `AGENTS.md` / `CLAUDE.md` first (EAG-TEST-000). Project-specific policy and explicit local overrides take precedence over these general rules, but only where they name the rule and the intended exception.
+1. Before implementing anything, read the project's own `AGENTS.md` / `CLAUDE.md` first (EAG-CYCLE-000). Project-specific policy and explicit local overrides take precedence over these general rules, but only where they name the rule and the intended exception.
 2. Read the reference files that match the task:
 
 | Task | Read |
@@ -21,8 +21,8 @@ A versioned set of normative rules (rule IDs `EAG-*`) for how a coding agent cha
 | Writing, changing or running tests, coverage, linters, CI gates | [references/testing.md](references/testing.md) |
 | Investigating a bug or failing check | [references/debugging.md](references/debugging.md) |
 | Reporting progress, completion, or a delivery state (committed, pushed, deployed...) | [references/evidence.md](references/evidence.md) |
-| Scope changes, approval boundaries, conflicting requirements, recovery actions, technical debt | [references/change-safety.md](references/change-safety.md) |
-| Estimating, delegating or batching work; emitting git commands | [references/work-cycle.md](references/work-cycle.md) |
+| Scope changes, approval boundaries, conflicting requirements, recovery actions, technical debt, emitting git/shell commands | [references/change-safety.md](references/change-safety.md) |
+| Starting a task, estimating, delegating or batching work | [references/work-cycle.md](references/work-cycle.md) |
 
    When unsure, read all five; together they are small.
 3. Follow them. **MUST** / **MUST NOT** are mandatory, **SHOULD** is the default unless you can state a concrete reason, **MAY** is permission.

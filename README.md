@@ -110,4 +110,4 @@ SPEC.md                Adoption, precedence and normative terms
 
 ## Status
 
-Draft 0.15. Rule identifiers should remain stable; wording and policy choices need review against real projects before a 1.0 release. The distribution file is a manually maintained snapshot of the baseline; update it whenever normative rules change. Licensed under [CC0 1.0](LICENSE).
+Draft 0.16. Rule identifiers are stable; a moved rule gets a new ID and the old one is listed as retired in [SPEC.md](SPEC.md#identifier-changes); wording and policy choices need review against real projects before a 1.0 release. The distribution file is a manually maintained snapshot of the baseline; update it whenever normative rules change. Licensed under [CC0 1.0](LICENSE).
